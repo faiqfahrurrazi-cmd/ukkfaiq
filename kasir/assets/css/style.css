@@ -1,0 +1,960 @@
+/* ============================================
+    PREMIUM MODERN DESIGN SYSTEM - KASIR FAIQ
+   ============================================ */
+
+:root {
+    --primary: #00A3D6; /* Ocean blue */
+    --primary-dark: #0077B6; /* Deep ocean */
+    --secondary: #F4D8B6; /* Sand */
+    --accent: #FF8A65; /* Coral */
+    --success: #06b6d4;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --dark: #012a4a; /* deep-sea background */
+    --light: #f8fafc;
+    --bg-dark: #012a4a;
+    --bg-darker: #011726;
+    --bg-card: #063b57;
+    --border-color: #c9b79a; /* sandy border */
+    --text-primary: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 163, 214, 0.12);
+    --shadow-lg: 0 16px 40px rgba(0, 163, 214, 0.16);
+    --radius: 16px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    font-family: 'Segoe UI', 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #011726 0%, #012a4a 50%, #006494 100%);
+    min-height: 100vh;
+    color: var(--text-primary);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background Gradient */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   CARD & PANELS - GLASSMORPHISM
+   ============================================ */
+
+.card {
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+    border-color: rgba(99, 102, 241, 0.4);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border: none;
+    color: white;
+    font-weight: 800;
+    padding: 1.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.card-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-header:hover::after {
+    left: 100%;
+}
+
+.card-body {
+    padding: 2rem;
+    background: transparent;
+    position: relative;
+    z-index: 1;
+}
+
+.card-title {
+    color: var(--primary);
+    font-weight: 800;
+    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+}
+
+.card-text {
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* ============================================
+   TABLE STYLING - MODERN
+   ============================================ */
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    position: relative;
+}
+
+.table thead {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 0.8rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.table thead th {
+    padding: 1.5rem 1.25rem;
+    border: none;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+    text-align: left;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+}
+
+.table tbody tr::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--primary);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.table tbody tr:hover::before {
+    transform: scaleY(1);
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent);
+    box-shadow: inset 4px 0 16px rgba(99, 102, 241, 0.15);
+}
+
+.table tbody td {
+    padding: 1.25rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    vertical-align: middle;
+    border: none;
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   BUTTON STYLING - PREMIUM
+   ============================================ */
+
+.btn {
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 700;
+    padding: 0.9rem 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+}
+
+.btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.btn > * {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px) scale(1.02);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success), #00a8cc);
+    color: white;
+}
+
+.btn-success:hover {
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+    transform: translateY(-2px) scale(1.02);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning), #f97316);
+    color: white;
+}
+
+.btn-warning:hover {
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+    transform: translateY(-2px) scale(1.02);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger), #dc2626);
+    color: white;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+    transform: translateY(-2px) scale(1.02);
+    color: white;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   FORM ELEMENTS - MODERN
+   ============================================ */
+
+.form-control, .form-select {
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.6), rgba(15, 23, 42, 0.7));
+    color: var(--text-primary);
+    backdrop-filter: blur(10px);
+    font-size: 0.95rem;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.8), rgba(15, 23, 42, 0.85));
+    color: var(--text-primary);
+    outline: none;
+}
+
+.form-label {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-size: 0.85rem;
+    display: block;
+}
+
+/* ============================================
+   BADGE STYLING - MODERN
+   ============================================ */
+
+.badge {
+    border-radius: 50px;
+    padding: 0.65rem 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    display: inline-block;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+.badge-success {
+    background: linear-gradient(135deg, var(--success), #0891b2);
+    color: white;
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, var(--danger), #dc2626);
+    color: white;
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, var(--warning), #f97316);
+    color: white;
+}
+
+/* ============================================
+   PRODUCT ITEM STYLING - ENHANCED
+   ============================================ */
+
+.produk-item {
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: var(--transition);
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.6), rgba(15, 23, 42, 0.7));
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.produk-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.produk-item:hover::before {
+    opacity: 1;
+}
+
+.produk-item:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.8), rgba(15, 23, 42, 0.85));
+}
+
+/* ============================================
+   SHOPPING CART STYLING - MODERN
+   ============================================ */
+
+.keranjang-box {
+    position: sticky;
+    top: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.85), rgba(15, 23, 42, 0.9));
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+}
+
+/* ============================================
+   REPORT STYLING - PREMIUM
+   ============================================ */
+
+.card-report {
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.85), rgba(15, 23, 42, 0.9));
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.card-report:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .table {
+        font-size: 0.85rem;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 0.75rem;
+    }
+}
+
+/* ============================================
+   PRINT MEDIA QUERIES
+   ============================================ */
+
+@media print {
+    .sidebar, .navbar, .btn-print, .no-print {
+        display: none !important;
+    }
+    
+    .container-fluid, .d-flex {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .card {
+        width: 100% !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    @page {
+        margin: 0.5cm;
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    :root {
+        --radius: 12px;
+    }
+}
+
+/* ============================================
+   ANIMATIONS & TRANSITIONS
+   ============================================ */
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-in {
+    animation: slideInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.shadow-glow {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-glow {
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* ============================================
+   SUCCESS / ERROR STATES
+   ============================================ */
+
+.alert {
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    background-clip: padding-box;
+    animation: slideInDown 0.4s ease;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.05));
+    border-color: rgba(6, 182, 212, 0.3);
+    color: #06b6d4;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05));
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.05));
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #6366f1;
+}
+
+/* ============================================
+   MODAL & DIALOG ENHANCEMENTS
+   ============================================ */
+
+.modal-content {
+    background: linear-gradient(135deg, #1a2636 0%, #141b2a 100%);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    color: white;
+    padding: 1.75rem;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+    opacity: 0.7;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   INPUT & FOCUS STATES
+   ============================================ */
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+
+    .btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+    }
+
+    .table tbody td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   POWERFUL CSS OVERRIDES - PREMIUM DESIGN
+   ============================================ */
+
+/* Force modern styling on all body backgrounds */
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1a2636 50%, #141b2a 100%) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Override Bootstrap Cards */
+.card {
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.85) 0%, rgba(15, 23, 42, 0.9) 100%) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12) !important;
+}
+
+/* Override all buttons */
+.btn {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3) !important;
+    color: white !important;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #06b6d4, #00a8cc) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    border: none !important;
+    color: white !important;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+    border: none !important;
+    color: white !important;
+}
+
+/* Override form controls */
+.form-control, .form-select {
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.6), rgba(15, 23, 42, 0.7)) !important;
+    border: 2px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2) !important;
+    background: linear-gradient(135deg, rgba(26, 38, 54, 0.8), rgba(15, 23, 42, 0.85)) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Override table styling */
+.table {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+}
+
+.table thead {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    color: white !important;
+}
+
+.table thead th {
+    border: none !important;
+    padding: 1.5rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+}
+
+.table tbody td {
+    padding: 1.25rem !important;
+    border: none !important;
+    color: var(--text-primary) !important;
+    vertical-align: middle !important;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color) !important;
+    transition: all 0.3s ease !important;
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.15), transparent) !important;
+    box-shadow: inset 4px 0 16px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Override badges */
+.badge {
+    border-radius: 50px !important;
+    padding: 0.65rem 1.35rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.6px !important;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+}
+
+/* Override alerts */
+.alert {
+    border-radius: 12px !important;
+    border: 1px solid transparent !important;
+    padding: 1.25rem !important;
+    animation: slideInDown 0.4s ease !important;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.05)) !important;
+    border-color: rgba(6, 182, 212, 0.3) !important;
+    color: #06b6d4 !important;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05)) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    color: #ef4444 !important;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05)) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: #f59e0b !important;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(99, 102, 241, 0.05)) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+    color: #6366f1 !important;
+}
+
+/* Glassmorphism on modals */
+.modal-content {
+    background: linear-gradient(135deg, #1a2636 0%, #141b2a 100%) !important;
+    border: 1px solid rgba(99, 102, 241, 0.2) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    border: none !important;
+    padding: 1.75rem !important;
+}
+
+.modal-body {
+    padding: 2rem !important;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(99, 102, 241, 0.1) !important;
+    padding: 1.5rem !important;
+}
+
+/* Override pagination */
+.pagination .page-link {
+    border-radius: 8px !important;
+    border-color: rgba(99, 102, 241, 0.2) !important;
+    background: transparent !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+    margin: 0 4px !important;
+}
+
+.pagination .page-link:hover {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    border-color: #6366f1 !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    border-color: #6366f1 !important;
+    color: white !important;
+}
+
+/* Override nav pills */
+.nav-pills .nav-link {
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.nav-pills .nav-link:hover {
+    background: rgba(99, 102, 241, 0.15) !important;
+    color: #6366f1 !important;
+}
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
+    color: white !important;
+    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* ============================================
+   ANIMATION DEFINITIONS
+   ============================================ */
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
